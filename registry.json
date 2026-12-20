@@ -190,6 +190,7 @@
       "ORDER_STATUS_FETCHED": {
         "comment": "Order status fetched from POST /api/order",
         "payload": {
+          "order_data": "object",
           "route_id": "string",
           "status": "string"
         }
