@@ -1,5 +1,9 @@
 // >>> draw
 function draw(ctx) { return (
-(ctx) => { const container = ctx.html('div', 'order-api-ui-container', { style: 'font-family:sans-serif;padding:16px;max-width:600px;border:1px solid #ddd;border-radius:8px;' }, ''); const label = ctx.html('label', 'order-api-label', { style: 'display:block;margin-bottom:8px;font-weight:bold;' }, 'Order Data (JSON):'); const textarea = ctx.html('textarea', 'order-api-textarea', { style: 'width:100%;height:120px;margin-bottom:12px;font-family:monospace;', placeholder: '{"order_data": {}}' }, ''); const submitBtn = ctx.html('button', 'order-api-submit', { style: 'padding:8px 16px;background:#007bff;color:#fff;border:none;border-radius:4px;' }, 'Submit Order'); const status = ctx.html('div', 'order-api-status', { style: 'margin-top:12px;padding:10px;background:#f8f9fa;border:1px solid #ddd;border-radius:4px;' }, 'Ready.'); ctx.expose('setOrderData', (data) => { textarea.value = JSON.stringify(data, null, 2); }, 'set order data in textarea'); ctx.expose('getStatus', () => status.textContent, 'get current status message'); ctx.render('app-root'); }
+(ctx) => {
+  const el = ctx.html('div', 'order-api-ui', { class: 'order-api-ui' }, '');
+  ctx.expose('setStatus', (status) => { el.textContent = `Order status: ${status}`; }, 'set order status display text');
+  ctx.render('app-root');
+}
 )(ctx); }
 // <<< draw

@@ -178,21 +178,11 @@
   },
   "OrderAPIUI": {
     "capabilities": {
-      "getStatus": {
-        "comment": "get current status message"
-      },
-      "setOrderData": {
-        "comment": "set order data in textarea"
+      "setStatus": {
+        "comment": "set order status display text"
       }
     },
-    "signals": {
-      "ORDER_STATUS_FETCHED": {
-        "comment": "Order status fetched from OrderTracking",
-        "payload": {
-          "order_data": "object"
-        }
-      }
-    }
+    "signals": {}
   },
   "OrderTracking": {
     "capabilities": {},

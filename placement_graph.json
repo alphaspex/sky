@@ -45,13 +45,6 @@
       "inventory"
     ]
   },
-  "OrderAPIUI": {
-    "kind": "shared",
-    "pages": [
-      "order-tracking",
-      "checkout"
-    ]
-  },
   "OrderTracking": {
     "kind": "page",
     "pages": [
