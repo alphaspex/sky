@@ -1,6 +1,16 @@
 {
   "Auth": {
-    "capabilities": {},
+    "capabilities": {
+      "setMode": {
+        "comment": "switch between login and register modes"
+      },
+      "showAuth": {
+        "comment": "show auth form and hide profile"
+      },
+      "showProfile": {
+        "comment": "show profile section and hide auth form"
+      }
+    },
     "signals": {
       "AUTH_ERROR": {
         "comment": "authentication failed",
