@@ -78,6 +78,12 @@
       "checkout"
     ]
   },
+  "framework_team_frontend": {
+    "kind": "shared",
+    "pages": [
+      "order-tracking"
+    ]
+  },
   "infraUI": {
     "kind": "shared",
     "pages": [

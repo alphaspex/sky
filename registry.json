@@ -65,7 +65,22 @@
         "comment": "show user profile view"
       }
     },
-    "signals": {}
+    "signals": {
+      "LOGIN_REQUEST": {
+        "comment": "login request to authApi POST /api/auth",
+        "payload": {
+          "email": "string",
+          "password": "string"
+        }
+      },
+      "REGISTER_REQUEST": {
+        "comment": "register request to authApi POST /api/auth",
+        "payload": {
+          "email": "string",
+          "password": "string"
+        }
+      }
+    }
   },
   "Branding": {
     "capabilities": {
@@ -171,19 +186,6 @@
       }
     },
     "signals": {}
-  },
-  "OrderTracking": {
-    "capabilities": {},
-    "signals": {
-      "ORDER_STATUS_FETCHED": {
-        "comment": "Order status fetched for route",
-        "payload": {
-          "routeId": "string",
-          "status": "string",
-          "updatedAt": "string"
-        }
-      }
-    }
   },
   "ProductCatalog": {
     "capabilities": {},
