@@ -1,6 +1,6 @@
 // >>> draw
 function draw(ctx) { return (
-(ctx) => {
+function draw(ctx) {
   const container = ctx.html('div', 'shopping-cart', { class: 'shopping-cart' }, '');
   const header = ctx.html('h2', 'cart-title', {}, 'Shopping Cart');
   const itemsList = ctx.html('ul', 'cart-items', { class: 'cart-items' }, '');

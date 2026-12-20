@@ -107,11 +107,19 @@
     }
   },
   "ProductCatalog": {
-    "capabilities": {},
+    "capabilities": {
+      "getProductApi": {
+        "comment": "product API wiring"
+      },
+      "routeProductSelected": {
+        "comment": "route PRODUCT_SELECTED signal to productApi endpoint"
+      }
+    },
     "signals": {
       "PRODUCT_SELECTED": {
-        "comment": "user selected a product",
+        "comment": "product selected",
         "payload": {
+          "endpoint": "string",
           "routeId": "string"
         }
       }
@@ -149,6 +157,16 @@
         "comment": "update quantity for a specific item"
       }
     },
-    "signals": {}
+    "signals": {
+      "ADD_ITEM": {
+        "comment": "item added to cart",
+        "payload": {
+          "action": "string",
+          "item_id": "string",
+          "quantity": "number",
+          "route_id": "string"
+        }
+      }
+    }
   }
 }

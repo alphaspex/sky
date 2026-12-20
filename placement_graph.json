@@ -9,7 +9,11 @@
   },
   "AuthAPI": {
     "kind": "shared",
-    "pages": []
+    "pages": [
+      "account",
+      "login",
+      "register"
+    ]
   },
   "Branding": {
     "kind": "shared",
@@ -28,9 +32,18 @@
       "checkout"
     ]
   },
+  "InventoryAPI": {
+    "kind": "shared",
+    "pages": [
+      "inventory"
+    ]
+  },
   "OrderAPI": {
     "kind": "shared",
-    "pages": []
+    "pages": [
+      "order-tracking",
+      "checkout"
+    ]
   },
   "OrderTracking": {
     "kind": "page",

@@ -29,6 +29,10 @@ def handle(inputs):
         return {'order_id': '', 'status': 'error: missing required field customer_id'}
     if 'items' not in order_data:
         return {'order_id': '', 'status': 'error: missing required field items'}
+    if not isinstance(order_data['items'], list):
+        return {'order_id': '', 'status': 'error: items must be a list'}
+    if len(order_data['items']) == 0:
+        return {'order_id': '', 'status': 'error: items must be a non-empty list'}
 
     asset_id = 'orders.json'
     orders = []
@@ -43,7 +47,11 @@ def handle(inputs):
     except KeyError:
         orders = []
 
-    order_id = str(uuid.uuid4())
+    try:
+        order_id = str(uuid.uuid4())
+    except Exception as e:
+        return {'order_id': '', 'status': f'error: uuid generation failed: {str(e)}'}
+
     order_record = {'order_id': order_id}
     order_record.update(order_data)
 
