@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: reorder-backend
+    env: docker
+    repo: .
+    dockerContext: .
+    dockerfilePath: server/Dockerfile
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: PORT
+        value: "10000"
+      - key: SECRET_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+    healthCheckPath: /health
+    autoDeploy: true
+  - type: web
+    name: reorder-frontend
+    env: static
+    repo: .
+    rootDir: pages
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: "https://reorder-backend.onrender.com"
+    autoDeploy: true
