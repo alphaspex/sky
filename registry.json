@@ -66,8 +66,28 @@
       }
     },
     "signals": {
+      "AUTH_ERROR": {
+        "comment": "auth error",
+        "payload": {
+          "message": "string"
+        }
+      },
+      "AUTH_SUCCESS": {
+        "comment": "auth success",
+        "payload": {
+          "token": "string",
+          "user": "object"
+        }
+      },
       "LOGIN_REQUEST": {
-        "comment": "Login request signal for POST /api/auth route_id auth-001",
+        "comment": "login request",
+        "payload": {
+          "email": "string",
+          "password": "string"
+        }
+      },
+      "REGISTER_REQUEST": {
+        "comment": "register request",
         "payload": {
           "email": "string",
           "password": "string"
