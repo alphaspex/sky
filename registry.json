@@ -1,19 +1,9 @@
 {
   "Auth": {
-    "capabilities": {
-      "setMode": {
-        "comment": "switch between login and register modes"
-      },
-      "showAuth": {
-        "comment": "show authentication form"
-      },
-      "showProfile": {
-        "comment": "show authenticated profile view"
-      }
-    },
+    "capabilities": {},
     "signals": {
       "AUTH_ERROR": {
-        "comment": "authentication error",
+        "comment": "authentication failed",
         "payload": {
           "message": "string"
         }
@@ -26,14 +16,14 @@
         }
       },
       "LOGIN_REQUEST": {
-        "comment": "user login attempt",
+        "comment": "login form submit",
         "payload": {
           "email": "string",
           "password": "string"
         }
       },
       "LOGOUT_REQUEST": {
-        "comment": "user logout",
+        "comment": "logout action",
         "payload": {}
       },
       "PROFILE_UPDATE_REQUEST": {
@@ -44,7 +34,7 @@
         }
       },
       "REGISTER_REQUEST": {
-        "comment": "user registration attempt",
+        "comment": "register form submit",
         "payload": {
           "email": "string",
           "name": "string",
@@ -136,19 +126,13 @@
     }
   },
   "InventoryAPI": {
-    "capabilities": {
-      "submitInventory": {
-        "comment": "submit inventory payload to POST /api/inventory"
-      }
-    },
+    "capabilities": {},
     "signals": {
       "INVENTORY_SUBMITTED": {
-        "comment": "submit inventory payload to POST /api/inventory",
+        "comment": "inventory submitted signal",
         "payload": {
-          "item_id": "string",
-          "operation": "string",
-          "quantity": "number",
-          "route_id": "string"
+          "payload": "object",
+          "routeId": "string"
         }
       }
     }
@@ -167,19 +151,11 @@
     }
   },
   "ProductCatalog": {
-    "capabilities": {
-      "getProductApi": {
-        "comment": "product API wiring"
-      },
-      "routeProductSelected": {
-        "comment": "route PRODUCT_SELECTED signal to productApi endpoint"
-      }
-    },
+    "capabilities": {},
     "signals": {
       "PRODUCT_SELECTED": {
-        "comment": "product selected",
+        "comment": "user selected a product",
         "payload": {
-          "endpoint": "string",
           "routeId": "string"
         }
       }
@@ -202,29 +178,46 @@
   "ShoppingCart": {
     "capabilities": {
       "addItem": {
-        "comment": "add or merge an item into the cart"
+        "comment": "Add a new born baby clothes item to the cart"
       },
-      "clearCart": {
-        "comment": "clear all cart items"
+      "getItems": {
+        "comment": "Get current cart items"
       },
       "removeItem": {
-        "comment": "remove an item from the cart"
+        "comment": "Remove an item from the cart"
       },
-      "setCartItems": {
-        "comment": "replace cart items and re-render"
-      },
-      "updateQuantity": {
-        "comment": "update quantity for a specific item"
+      "updateItem": {
+        "comment": "Update quantity of a cart item"
       }
     },
     "signals": {
       "ADD_ITEM": {
-        "comment": "item added to cart",
+        "comment": "CartAPI add item signal",
         "payload": {
           "action": "string",
           "item_id": "string",
           "quantity": "number",
           "route_id": "string"
+        }
+      },
+      "ITEM_ADDED": {
+        "comment": "new born baby clothes item added to cart",
+        "payload": {
+          "itemId": "string",
+          "quantity": "number"
+        }
+      },
+      "ITEM_REMOVED": {
+        "comment": "cart item removed",
+        "payload": {
+          "itemId": "string"
+        }
+      },
+      "ITEM_UPDATED": {
+        "comment": "cart item quantity updated",
+        "payload": {
+          "itemId": "string",
+          "quantity": "number"
         }
       }
     }
