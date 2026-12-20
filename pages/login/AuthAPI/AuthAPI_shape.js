@@ -1,9 +1,20 @@
 // >>> draw
 function draw(ctx) { return (
-(ctx) => {
-  const container = ctx.html('div', 'auth-api-container', { 'data-route-id': 'auth-001', 'data-endpoint': 'POST /api/auth', 'data-schema': JSON.stringify({ email: 'string', password: 'string' }), 'data-signals': JSON.stringify(['AUTH_SUCCESS', 'AUTH_ERROR']) }, '');
+function draw(ctx) {
+  const container = ctx.html('div', 'auth-api-container', {
+    'data-endpoint': 'authApi',
+    'data-route-id': 'auth-001',
+    'data-method': 'POST',
+    'data-path': '/api/auth',
+    'data-schema': JSON.stringify({ email: 'string', password: 'string' }),
+    'data-signal': 'LOGIN_REQUEST',
+    'data-signals-wired': 'LOGIN_REQUEST->authApi'
+  }, '');
 
   ctx.expose('setMode', (mode) => {
+    if (typeof mode !== 'string' || mode.length === 0) {
+      throw new Error('setMode requires a non-empty string mode');
+    }
     container.setAttribute('data-mode', mode);
   }, 'switches auth mode');
 

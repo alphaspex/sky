@@ -56,13 +56,13 @@
   "AuthAPI": {
     "capabilities": {
       "setMode": {
-        "comment": "set auth mode"
+        "comment": "switches auth mode"
       },
       "showAuth": {
-        "comment": "show auth UI"
+        "comment": "shows auth view"
       },
       "showProfile": {
-        "comment": "show profile UI"
+        "comment": "shows profile view"
       }
     },
     "signals": {
