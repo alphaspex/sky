@@ -1,5 +1,6 @@
 // >>> draw
 function draw(ctx) { return (
+function draw(ctx) { return (
 (ctx) => {
   const root = ctx.html('div', 'order-tracking-root', { class: 'order-tracking' });
   const timeline = ctx.html('div', 'order-tracking-timeline', { class: 'timeline' });
@@ -29,5 +30,6 @@ function draw(ctx) { return (
   root.appendChild(timeline);
   ctx.render('order-tracking-root');
 }
+)(ctx); }
 )(ctx); }
 // <<< draw
