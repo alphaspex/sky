@@ -82,7 +82,17 @@
     "signals": {}
   },
   "CartAPIUI": {
-    "capabilities": {},
+    "capabilities": {
+      "getFormData": {
+        "comment": "get current form values"
+      },
+      "setStatus": {
+        "comment": "set status message"
+      },
+      "submitCart": {
+        "comment": "submit cart API POST"
+      }
+    },
     "signals": {
       "ADD_ITEM": {
         "comment": "ShoppingCart ADD_ITEM signal",

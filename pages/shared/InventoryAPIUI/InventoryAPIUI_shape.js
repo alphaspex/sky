@@ -1,6 +1,6 @@
 // >>> draw
 function draw(ctx) { return (
-(ctx) => {
+function draw(ctx) {
   const container = ctx.html('div', 'inventory-api-ui-panel', { className: 'inventory-api-ui-panel' }, '');
   const title = ctx.html('h3', 'inventory-api-ui-title', {}, 'Inventory API');
   const status = ctx.html('div', 'inventory-api-ui-status', {}, 'Ready');

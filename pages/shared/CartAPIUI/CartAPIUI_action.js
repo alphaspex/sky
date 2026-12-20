@@ -1,5 +1,6 @@
 // >>> wireCartApi
 function wireCartApi(ctx) { return (
+function wireCartApi(ctx) { return (
 (ctx) => {
   ctx.declareSignal('ADD_ITEM', { action: 'string', item_id: 'string?', quantity: 'int?', route_id: 'string' }, 'ShoppingCart ADD_ITEM signal');
   ctx.declareSignal('CART_API_REQUEST', { action: 'string', item_id: 'string?', quantity: 'int?', route_id: 'string' }, 'Cart API request payload');
@@ -28,5 +29,6 @@ function wireCartApi(ctx) { return (
     ctx.emit('CART_API_REQUEST', { action, item_id, quantity, route_id });
   });
 }
+)(ctx); }
 )(ctx); }
 // <<< wireCartApi

@@ -1,6 +1,6 @@
 // >>> wire
 function wire(ctx) { return (
-(ctx) => {
+function wire(ctx) {
   ctx.endpoint('cartApi', '/api/cart', { action: 'string', item_id: 'string?', quantity: 'int?', route_id: 'string' }, 'cart-001');
   ctx.route('ADD_ITEM', 'cartApi');
   ctx.validate('action', 'required');
