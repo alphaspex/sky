@@ -1,6 +1,6 @@
 // >>> draw
 function draw(ctx) { return (
-(ctx) => {
+function draw(ctx) {
   const form = ctx.html('form', 'auth-form', { id: 'auth-form', novalidate: true });
   const emailLabel = ctx.html('label', 'email-label', { for: 'email-input' }, 'Email');
   const emailInput = ctx.html('input', 'email-input', { id: 'email-input', type: 'email', placeholder: 'Email', required: true });
@@ -16,7 +16,7 @@ function draw(ctx) { return (
   form.appendChild(passwordInput);
   form.appendChild(passwordError);
   form.appendChild(submitBtn);
-  ctx.render('auth-container');
+  ctx.render('register-root');
   ctx.expose('setMode', (mode) => {
     if (mode === 'login') {
       submitBtn.textContent = 'Login';
