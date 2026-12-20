@@ -1,1 +1,146 @@
-{}
+{
+  "Auth": {
+    "capabilities": {
+      "setMode": {
+        "comment": "switch between login and register modes"
+      },
+      "showAuth": {
+        "comment": "show authentication form"
+      },
+      "showProfile": {
+        "comment": "show authenticated profile view"
+      }
+    },
+    "signals": {
+      "AUTH_ERROR": {
+        "comment": "authentication error",
+        "payload": {
+          "message": "string"
+        }
+      },
+      "AUTH_SUCCESS": {
+        "comment": "authentication succeeded",
+        "payload": {
+          "token": "string",
+          "user": "object"
+        }
+      },
+      "LOGIN_REQUEST": {
+        "comment": "user login attempt",
+        "payload": {
+          "email": "string",
+          "password": "string"
+        }
+      },
+      "LOGOUT_REQUEST": {
+        "comment": "user logout",
+        "payload": {}
+      },
+      "PROFILE_UPDATE_REQUEST": {
+        "comment": "profile update",
+        "payload": {
+          "email": "string",
+          "name": "string"
+        }
+      },
+      "REGISTER_REQUEST": {
+        "comment": "user registration attempt",
+        "payload": {
+          "email": "string",
+          "name": "string",
+          "password": "string"
+        }
+      }
+    }
+  },
+  "Branding": {
+    "capabilities": {
+      "setLogoText": {
+        "comment": "update the store logo text"
+      },
+      "setPaletteColor": {
+        "comment": "update a palette swatch color"
+      },
+      "setTypographyFont": {
+        "comment": "update typography font family"
+      }
+    },
+    "signals": {}
+  },
+  "Checkout": {
+    "capabilities": {},
+    "signals": {
+      "ORDER_COMPLETED": {
+        "comment": "emitted when a completed order is processed",
+        "payload": {
+          "amount": "number",
+          "orderId": "string",
+          "routeId": "string"
+        }
+      }
+    }
+  },
+  "OrderTracking": {
+    "capabilities": {},
+    "signals": {
+      "ORDER_STATUS_FETCHED": {
+        "comment": "Order status fetched for route",
+        "payload": {
+          "routeId": "string",
+          "status": "string",
+          "updatedAt": "string"
+        }
+      }
+    }
+  },
+  "ProductCatalog": {
+    "capabilities": {},
+    "signals": {
+      "PRODUCT_SELECTED": {
+        "comment": "user selected a product",
+        "payload": {
+          "routeId": "string"
+        }
+      }
+    }
+  },
+  "ProductReviews": {
+    "capabilities": {
+      "addReview": {
+        "comment": "Add a product review with rating, text, and optional metadata"
+      },
+      "getReviews": {
+        "comment": "Get all reviews for the current product"
+      },
+      "setProductId": {
+        "comment": "Set the product ID and filter reviews to that product"
+      }
+    },
+    "signals": {}
+  },
+  "ShoppingCart": {
+    "capabilities": {},
+    "signals": {
+      "ITEM_ADDED": {
+        "comment": "new born baby clothes item added to cart",
+        "payload": {
+          "itemId": "string",
+          "quantity": "number"
+        }
+      },
+      "ITEM_REMOVED": {
+        "comment": "cart item removed",
+        "payload": {
+          "itemId": "string"
+        }
+      },
+      "ITEM_UPDATED": {
+        "comment": "cart item quantity updated",
+        "payload": {
+          "itemId": "string",
+          "quantity": "number"
+        }
+      }
+    }
+  }
+}

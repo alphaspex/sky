@@ -1,1 +1,53 @@
-{}
+{
+  "Auth": {
+    "kind": "shared",
+    "pages": [
+      "account",
+      "login",
+      "register"
+    ]
+  },
+  "Branding": {
+    "kind": "shared",
+    "pages": [
+      "home",
+      "products",
+      "cart",
+      "checkout",
+      "account",
+      "order-tracking"
+    ]
+  },
+  "Checkout": {
+    "kind": "page",
+    "pages": [
+      "checkout"
+    ]
+  },
+  "OrderTracking": {
+    "kind": "page",
+    "pages": [
+      "order-tracking"
+    ]
+  },
+  "ProductCatalog": {
+    "kind": "shared",
+    "pages": [
+      "home",
+      "products"
+    ]
+  },
+  "ProductReviews": {
+    "kind": "shared",
+    "pages": [
+      "products"
+    ]
+  },
+  "ShoppingCart": {
+    "kind": "shared",
+    "pages": [
+      "cart",
+      "checkout"
+    ]
+  }
+}
