@@ -68,13 +68,26 @@
     "signals": {}
   },
   "Checkout": {
-    "capabilities": {},
+    "capabilities": {
+      "getOrderTotal": {
+        "comment": "returns the order total amount"
+      },
+      "getPaymentPayload": {
+        "comment": "returns the aligned payment payload for /api/payment"
+      },
+      "getRouteId": {
+        "comment": "returns the payment route id"
+      }
+    },
     "signals": {
       "ORDER_COMPLETED": {
         "comment": "emitted when a completed order is processed",
         "payload": {
           "amount": "number",
+          "currency": "string",
+          "customer_id": "string",
           "orderId": "string",
+          "payment_method": "string",
           "routeId": "string"
         }
       }
@@ -119,28 +132,23 @@
     "signals": {}
   },
   "ShoppingCart": {
-    "capabilities": {},
-    "signals": {
-      "ITEM_ADDED": {
-        "comment": "new born baby clothes item added to cart",
-        "payload": {
-          "itemId": "string",
-          "quantity": "number"
-        }
+    "capabilities": {
+      "addItem": {
+        "comment": "add or merge an item into the cart"
       },
-      "ITEM_REMOVED": {
-        "comment": "cart item removed",
-        "payload": {
-          "itemId": "string"
-        }
+      "clearCart": {
+        "comment": "clear all cart items"
       },
-      "ITEM_UPDATED": {
-        "comment": "cart item quantity updated",
-        "payload": {
-          "itemId": "string",
-          "quantity": "number"
-        }
+      "removeItem": {
+        "comment": "remove an item from the cart"
+      },
+      "setCartItems": {
+        "comment": "replace cart items and re-render"
+      },
+      "updateQuantity": {
+        "comment": "update quantity for a specific item"
       }
-    }
+    },
+    "signals": {}
   }
 }

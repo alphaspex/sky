@@ -7,6 +7,10 @@
       "register"
     ]
   },
+  "AuthAPI": {
+    "kind": "shared",
+    "pages": []
+  },
   "Branding": {
     "kind": "shared",
     "pages": [
@@ -23,6 +27,10 @@
     "pages": [
       "checkout"
     ]
+  },
+  "OrderAPI": {
+    "kind": "shared",
+    "pages": []
   },
   "OrderTracking": {
     "kind": "page",

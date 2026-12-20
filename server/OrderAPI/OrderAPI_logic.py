@@ -49,8 +49,9 @@ def handle(inputs):
 
     with _lock:
         try:
-            orders.append(order_record)
-            new_raw = json.dumps(orders, indent=2)
+            new_orders = list(orders)
+            new_orders.append(order_record)
+            new_raw = json.dumps(new_orders, indent=2)
             inputs['_assets'][asset_id] = new_raw
         except Exception as e:
             return {'order_id': '', 'status': f'error: persistence failed: {str(e)}'}
