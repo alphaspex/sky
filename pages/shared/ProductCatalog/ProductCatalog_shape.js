@@ -1,6 +1,6 @@
 // >>> draw
 function draw(ctx) { return (
-(ctx) => {
+function draw(ctx) {
   const container = ctx.html('div', 'product-catalog', { className: 'product-catalog' });
   const header = ctx.html('h2', 'catalog-title', {}, 'New Born Baby Clothes');
   container.appendChild(header);
@@ -31,8 +31,7 @@ function draw(ctx) { return (
 
 // >>> init
 function init(ctx) { return (
-(ctx) => {
-  // Initialize product catalog component
+function init(ctx) {
   ctx.draw();
 }
 )(ctx); }

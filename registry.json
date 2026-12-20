@@ -43,47 +43,19 @@
       }
     }
   },
-  "AuthAPI": {
+  "AuthAPIUI": {
     "capabilities": {
       "setMode": {
-        "comment": "switches auth mode"
+        "comment": "switch between auth modes"
       },
       "showAuth": {
-        "comment": "shows auth view"
+        "comment": "show authentication view"
       },
       "showProfile": {
-        "comment": "shows profile view"
+        "comment": "show user profile view"
       }
     },
-    "signals": {
-      "AUTH_ERROR": {
-        "comment": "auth error",
-        "payload": {
-          "message": "string"
-        }
-      },
-      "AUTH_SUCCESS": {
-        "comment": "auth success",
-        "payload": {
-          "token": "string",
-          "user": "object"
-        }
-      },
-      "LOGIN_REQUEST": {
-        "comment": "login request",
-        "payload": {
-          "email": "string",
-          "password": "string"
-        }
-      },
-      "REGISTER_REQUEST": {
-        "comment": "register request",
-        "payload": {
-          "email": "string",
-          "password": "string"
-        }
-      }
-    }
+    "signals": {}
   },
   "Branding": {
     "capabilities": {
@@ -98,6 +70,29 @@
       }
     },
     "signals": {}
+  },
+  "CartAPIUI": {
+    "capabilities": {},
+    "signals": {
+      "ADD_ITEM": {
+        "comment": "ShoppingCart ADD_ITEM signal",
+        "payload": {
+          "action": "string",
+          "item_id": "string?",
+          "quantity": "int?",
+          "route_id": "string"
+        }
+      },
+      "CART_API_REQUEST": {
+        "comment": "Cart API request payload",
+        "payload": {
+          "action": "string",
+          "item_id": "string?",
+          "quantity": "int?",
+          "route_id": "string"
+        }
+      }
+    }
   },
   "Checkout": {
     "capabilities": {
@@ -125,22 +120,34 @@
       }
     }
   },
-  "InventoryAPI": {
-    "capabilities": {},
+  "InventoryAPIUI": {
+    "capabilities": {
+      "setResults": {
+        "comment": "update results text"
+      },
+      "setStatus": {
+        "comment": "update status text"
+      }
+    },
     "signals": {
       "INVENTORY_SUBMITTED": {
-        "comment": "inventory submitted signal",
+        "comment": "inventory submit signal",
         "payload": {
-          "payload": "object",
-          "routeId": "string"
+          "endpoint": "string",
+          "method": "string",
+          "routeId": "string",
+          "url": "string"
         }
       }
     }
   },
-  "OrderAPI": {
+  "OrderAPIUI": {
     "capabilities": {
-      "getEndpoint": {
-        "comment": "returns the order API endpoint schema"
+      "getStatus": {
+        "comment": "get current status message"
+      },
+      "setOrderData": {
+        "comment": "set order data in textarea"
       }
     },
     "signals": {}
@@ -164,7 +171,7 @@
       "PRODUCT_SELECTED": {
         "comment": "user selected a product",
         "payload": {
-          "routeId": "string"
+          "route_id": "string"
         }
       }
     }

@@ -7,7 +7,7 @@
       "register"
     ]
   },
-  "AuthAPI": {
+  "AuthAPIUI": {
     "kind": "shared",
     "pages": [
       "account",
@@ -26,19 +26,26 @@
       "order-tracking"
     ]
   },
+  "CartAPIUI": {
+    "kind": "shared",
+    "pages": [
+      "cart",
+      "checkout"
+    ]
+  },
   "Checkout": {
     "kind": "page",
     "pages": [
       "checkout"
     ]
   },
-  "InventoryAPI": {
+  "InventoryAPIUI": {
     "kind": "shared",
     "pages": [
       "inventory"
     ]
   },
-  "OrderAPI": {
+  "OrderAPIUI": {
     "kind": "shared",
     "pages": [
       "order-tracking",
