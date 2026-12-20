@@ -53,6 +53,28 @@
       }
     }
   },
+  "AuthAPI": {
+    "capabilities": {
+      "setMode": {
+        "comment": "set auth mode"
+      },
+      "showAuth": {
+        "comment": "show auth UI"
+      },
+      "showProfile": {
+        "comment": "show profile UI"
+      }
+    },
+    "signals": {
+      "LOGIN_REQUEST": {
+        "comment": "Login request signal for POST /api/auth route_id auth-001",
+        "payload": {
+          "email": "string",
+          "password": "string"
+        }
+      }
+    }
+  },
   "Branding": {
     "capabilities": {
       "setLogoText": {
@@ -89,6 +111,24 @@
           "orderId": "string",
           "payment_method": "string",
           "routeId": "string"
+        }
+      }
+    }
+  },
+  "InventoryAPI": {
+    "capabilities": {
+      "submitInventory": {
+        "comment": "submit inventory payload to POST /api/inventory"
+      }
+    },
+    "signals": {
+      "INVENTORY_SUBMITTED": {
+        "comment": "submit inventory payload to POST /api/inventory",
+        "payload": {
+          "item_id": "string",
+          "operation": "string",
+          "quantity": "number",
+          "route_id": "string"
         }
       }
     }

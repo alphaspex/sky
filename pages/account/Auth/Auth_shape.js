@@ -1,6 +1,6 @@
 // >>> draw
 function draw(ctx) { return (
-(ctx) => {
+function draw(ctx) {
   const container = ctx.html('div', 'auth-container', { className: 'auth-ui' }, '');
 
   const tabs = ctx.html('div', 'auth-tabs', { className: 'tabs' }, '');

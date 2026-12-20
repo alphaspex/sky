@@ -27,6 +27,8 @@ def handle(inputs):
         return {'order_id': '', 'status': 'error: order_data must be a dict'}
     if 'customer_id' not in order_data:
         return {'order_id': '', 'status': 'error: missing required field customer_id'}
+    if not isinstance(order_data['customer_id'], str):
+        return {'order_id': '', 'status': 'error: customer_id must be a string'}
     if 'items' not in order_data:
         return {'order_id': '', 'status': 'error: missing required field items'}
     if not isinstance(order_data['items'], list):
