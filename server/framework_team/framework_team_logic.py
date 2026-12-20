@@ -1,7 +1,7 @@
 # >>> declare_contract
 def declare_contract(ctx):
-    ctx.inputs({'order_id': 'string?', 'order_data': 'dict?', 'action': 'string?'})
-    ctx.outputs({'status': 'string', 'durability': 'string', 'orders': 'list?', 'error': 'string?'})
+    ctx.inputs({'action': 'string?', 'order_data': 'dict?', 'order_id': 'string?'})
+    ctx.outputs({'status': 'string', 'durability': 'string', 'error': 'string?', 'orders': 'list?'})
     ctx.data('orders.json')
 # <<< declare_contract
 
@@ -9,43 +9,53 @@ def declare_contract(ctx):
 def handle(inputs):
     _assets = inputs.get('_assets')
     if not isinstance(_assets, dict):
-        return {'status': 'error', 'durability': 'unknown', 'error': "inputs['_assets'] missing or not a dict"}
-
+        return {'status': 'error', 'durability': 'unknown', 'error': "inputs['_assets'] missing or not a dict", 'orders': None}
+    if 'orders.json' not in _assets or _assets.get('orders.json') is None:
+        return {'status': 'error', 'durability': 'unknown', 'error': "Asset 'orders.json' not found in inputs['_assets']", 'orders': None}
     orders_asset = _assets.get('orders.json')
-    if orders_asset is None:
-        return {'status': 'error', 'durability': 'unknown', 'error': "Asset 'orders.json' not found in inputs['_assets']"}
-
-    action = inputs.get('action', 'read')
-    order_id = inputs.get('order_id')
-    order_data = inputs.get('order_data')
-
-    # Attempt explicit asset write API if exposed by the framework
-    write_api = getattr(orders_asset, 'write', None)
-    if write_api and callable(write_api):
-        try:
-            if action == 'write' and order_id is not None and order_data is not None:
-                orders_asset.write({order_id: order_data})
-                durability = 'explicit_api_written'
-            elif action == 'write':
-                return {'status': 'error', 'durability': 'unknown', 'error': 'order_id and order_data required for write action'}
-            else:
-                durability = 'explicit_api_available'
-        except Exception as e:
-            return {'status': 'error', 'durability': 'failed', 'error': f'Explicit asset write API failed: {str(e)}'}
+    raw_action = inputs.get('action', 'read')
+    if raw_action is None:
+        action = 'read'
+    elif isinstance(raw_action, str):
+        action = raw_action
     else:
-        durability = 'no_explicit_api'
-
-    # Re-read orders.json to confirm persistence
+        return {'status': 'error', 'durability': 'unknown', 'error': 'action must be a string', 'orders': None}
+    write_attr = getattr(orders_asset, 'write', None)
+    has_explicit_api = callable(write_attr)
+    durability = 'explicit_api_available' if has_explicit_api else 'no_explicit_api'
+    if action == 'write':
+        order_id = inputs.get('order_id')
+        order_data = inputs.get('order_data')
+        if not isinstance(order_id, str) or not isinstance(order_data, dict):
+            return {'status': 'error', 'durability': 'unknown', 'error': 'order_id string and order_data dict required for write action', 'orders': None}
+        try:
+            read_fn = getattr(orders_asset, 'read', None)
+            if callable(read_fn):
+                val = read_fn()
+            else:
+                val = orders_asset
+            if isinstance(val, dict):
+                orders_list = list(val.items())
+            elif isinstance(val, list):
+                orders_list = val
+            else:
+                orders_list = [val]
+        except Exception as e:
+            return {'status': 'error', 'durability': 'failed', 'error': 'Failed to re-read orders.json: ' + str(e), 'orders': None}
+        return {'status': 'ok', 'durability': durability, 'error': None, 'orders': orders_list}
     try:
-        orders = orders_asset.read() if hasattr(orders_asset, 'read') and callable(orders_asset.read) else orders_asset
-        if isinstance(orders, dict):
-            orders_list = list(orders.items())
-        elif isinstance(orders, list):
-            orders_list = orders
+        read_fn = getattr(orders_asset, 'read', None)
+        if callable(read_fn):
+            val = read_fn()
         else:
-            orders_list = [orders]
+            val = orders_asset
+        if isinstance(val, dict):
+            orders_list = list(val.items())
+        elif isinstance(val, list):
+            orders_list = val
+        else:
+            orders_list = [val]
     except Exception as e:
-        return {'status': 'error', 'durability': durability, 'error': f'Failed to re-read orders.json: {str(e)}'}
-
-    return {'status': 'ok', 'durability': durability, 'orders': orders_list}
+        return {'status': 'error', 'durability': 'failed', 'error': 'Failed to re-read orders.json: ' + str(e), 'orders': None}
+    return {'status': 'ok', 'durability': durability, 'error': None, 'orders': orders_list}
 # <<< handle

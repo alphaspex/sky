@@ -185,7 +185,14 @@
         "comment": "set order data in textarea"
       }
     },
-    "signals": {}
+    "signals": {
+      "ORDER_STATUS_FETCHED": {
+        "comment": "Order status fetched from OrderTracking",
+        "payload": {
+          "order_data": "object"
+        }
+      }
+    }
   },
   "ProductCatalog": {
     "capabilities": {},
@@ -258,6 +265,10 @@
         }
       }
     }
+  },
+  "framework_team_frontend": {
+    "capabilities": {},
+    "signals": {}
   },
   "infraUI": {
     "capabilities": {},
