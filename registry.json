@@ -137,6 +137,14 @@
       }
     }
   },
+  "OrderAPI": {
+    "capabilities": {
+      "getEndpoint": {
+        "comment": "returns the order API endpoint schema"
+      }
+    },
+    "signals": {}
+  },
   "OrderTracking": {
     "capabilities": {},
     "signals": {
@@ -221,5 +229,9 @@
         }
       }
     }
+  },
+  "infraUI": {
+    "capabilities": {},
+    "signals": {}
   }
 }

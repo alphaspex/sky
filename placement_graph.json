@@ -70,5 +70,16 @@
       "cart",
       "checkout"
     ]
+  },
+  "infraUI": {
+    "kind": "shared",
+    "pages": [
+      "home",
+      "products",
+      "cart",
+      "checkout",
+      "account",
+      "order-tracking"
+    ]
   }
 }

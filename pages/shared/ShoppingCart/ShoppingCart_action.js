@@ -1,7 +1,6 @@
 // >>> wireCartActions
 function wireCartActions(ctx) { return (
-function wireCartActions(ctx) { return (
-(ctx) => {
+function wireCartActions(ctx) {
   ctx.declareSignal('ADD_ITEM', { action: 'string', item_id: 'string', quantity: 'number', route_id: 'string' }, 'CartAPI add item signal');
   ctx.on('click', 'add-btn', () => {
     const payload = { action: 'add', item_id: 'cart-001', quantity: 1, route_id: 'cart-001' };
@@ -17,13 +16,11 @@ function wireCartActions(ctx) { return (
   });
 }
 )(ctx); }
-)(ctx); }
 // <<< wireCartActions
 
 // >>> handleCartSignals
 function handleCartSignals(ctx) { return (
-function handleCartSignals(ctx) { return (
-(ctx) => {
+function handleCartSignals(ctx) {
   ctx.onSignal('ADD_ITEM', (payload) => {
     console.log('ADD_ITEM received:', payload.action, payload.item_id, 'qty:', payload.quantity, 'route:', payload.route_id);
   });
@@ -37,6 +34,5 @@ function handleCartSignals(ctx) { return (
     console.log('Item removed:', payload.itemId);
   });
 }
-)(ctx); }
 )(ctx); }
 // <<< handleCartSignals
