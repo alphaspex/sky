@@ -267,8 +267,26 @@
     }
   },
   "framework_team_frontend": {
-    "capabilities": {},
-    "signals": {}
+    "capabilities": {
+      "getFormData": {
+        "comment": "return {action, order_data, order_id} read from action_input/order_data_textarea/order_id_input"
+      }
+    },
+    "signals": {
+      "FRAMEWORK_TEAM_FAILED": {
+        "comment": "framework team submission failed",
+        "payload": {
+          "error": "string"
+        }
+      },
+      "FRAMEWORK_TEAM_SUBMITTED": {
+        "comment": "framework team submitted",
+        "payload": {
+          "action": "string",
+          "order_id": "string"
+        }
+      }
+    }
   },
   "infraUI": {
     "capabilities": {},
