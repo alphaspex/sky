@@ -194,6 +194,18 @@
       }
     }
   },
+  "OrderTracking": {
+    "capabilities": {},
+    "signals": {
+      "ORDER_STATUS_FETCHED": {
+        "comment": "Order status fetched from POST /api/order",
+        "payload": {
+          "route_id": "string",
+          "status": "string"
+        }
+      }
+    }
+  },
   "ProductCatalog": {
     "capabilities": {},
     "signals": {
